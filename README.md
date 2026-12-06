@@ -4,13 +4,10 @@ Calculadora sencilla desarrollada con HTML, CSS y JavaScript para la Actividad 2
 
 ## Cómo abrirla
 
-Abre `index.html` en un navegador. Si el navegador limita el historial al abrir archivos directamente, inicia un servidor local desde esta carpeta:
-
-```bash
-python -m http.server 8000
+Abre `index.html` en un navegador. 
 ```
-
-Luego visita `http://localhost:8000`.
+o bien en el cmd una vez dentro de la carpeta
+"firefox index.html"
 
 ## Funciones
 
