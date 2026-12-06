@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi calculadora</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="encabezado">
+        <h1>Mi calculadora</h1>
+        <p>Una calculadora sencilla para las operaciones de todos los días.</p>
+    </header>
+
+    <main class="contenido">
+        <section class="zona-calculadora" aria-label="Calculadora e historial">
+            <article class="calculadora" aria-label="Operaciones">
+                <label class="solo-lectores" for="pantalla">Pantalla de la calculadora</label>
+                <input id="pantalla" type="text" value="0" readonly aria-live="polite" aria-atomic="true" />
+                <p id="estado" class="estado" aria-live="polite">Presiona un botón para comenzar.</p>
+
+                <div id="teclas" class="teclas" aria-label="Botones de la calculadora">
+                    <button type="button" class="utilidad" data-accion="limpiar" aria-label="Limpiar pantalla">AC</button>
+                    <button type="button" class="utilidad" data-accion="borrar" aria-label="Borrar último número">DEL</button>
+                    <button type="button" class="operador" data-valor="%" aria-label="Módulo">%</button>
+                    <button type="button" class="operador" data-valor="/" aria-label="Dividir">÷</button>
+
+                    <button type="button" data-valor="7">7</button>
+                    <button type="button" data-valor="8">8</button>
+                    <button type="button" data-valor="9">9</button>
+                    <button type="button" class="operador" data-valor="*" aria-label="Multiplicar">*</button>
+
+                    <button type="button" data-valor="4">4</button>
+                    <button type="button" data-valor="5">5</button>
+                    <button type="button" data-valor="6">6</button>
+                    <button type="button" class="operador" data-valor="-" aria-label="Restar">-</button>
+
+                    <button type="button" data-valor="1">1</button>
+                    <button type="button" data-valor="2">2</button>
+                    <button type="button" data-valor="3">3</button>
+                    <button type="button" class="operador" data-valor="+" aria-label="Sumar">+</button>
+
+                    <button type="button" class="cero" data-valor="0">0</button>
+                    <button type="button" data-valor=".">.</button>
+                    <button type="button" class="igual" data-accion="calcular" aria-label="Calcular resultado">=</button>
+                </div>
+            </article>
+
+            <aside class="historial" aria-labelledby="titulo-historial">
+                <div class="encabezado-historial">
+                    <h2 id="titulo-historial">Mis operaciones</h2>
+                    <button id="borrar-historial" type="button">Borrar</button>
+                </div>
+                <p id="historial-vacio">Aún no hay operaciones guardadas.</p>
+                <ol id="lista-historial" aria-label="Operaciones recientes"></ol>
+            </aside>
+        </section>
+    </main>
+</body>
+</html>

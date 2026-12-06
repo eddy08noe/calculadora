@@ -1,0 +1,6 @@
+~$*.docx
+*.tmp
+tmp/
+output/
+.DS_Store
+Thumbs.db
