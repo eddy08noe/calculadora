@@ -8,6 +8,7 @@ const claveHistorial = "mi-calculadora-historial";
 let ultimoCalculo = false;
 let historial = cargarHistorial();
 
+// recupera las operaciones guardadas y revisa sus datos
 function cargarHistorial() {
     try {
         const guardado = JSON.parse(localStorage.getItem(claveHistorial) || "[]");
@@ -20,6 +21,7 @@ function cargarHistorial() {
     }
 }
 
+// guarda el historial en el navegador
 function guardarHistorial() {
     try {
         localStorage.setItem(claveHistorial, JSON.stringify(historial));
@@ -29,6 +31,7 @@ function guardarHistorial() {
     }
 }
 
+// actualiza la lista visible de operaciones
 function mostrarHistorial() {
     listaHistorial.replaceChildren();
     historialVacio.hidden = historial.length > 0;
@@ -50,12 +53,14 @@ function mostrarHistorial() {
     });
 }
 
+// deja la calculadora lista para empezar de nuevo
 function limpiarPantalla() {
     pantalla.value = "0";
     estado.textContent = "Presiona un botón para comenzar";
     ultimoCalculo = false;
 }
 
+// quita el último carácter de la pantalla
 function borrarUltimo() {
     if (ultimoCalculo || pantalla.value === "Error") {
         limpiarPantalla();
@@ -65,6 +70,7 @@ function borrarUltimo() {
     estado.textContent = "";
 }
 
+// añade números y signos sin romper la operación
 function agregarCaracter(valor) {
     if (pantalla.value === "Error" || (ultimoCalculo && /[\d.]/.test(valor))) {
         pantalla.value = "0";
@@ -96,6 +102,7 @@ function agregarCaracter(valor) {
     }
 }
 
+// valida la operación, calcula y guarda el resultado
 function calcularResultado() {
     const expresion = pantalla.value;
     try {
@@ -128,6 +135,7 @@ function calcularResultado() {
     }
 }
 
+// conecta cada tecla con la acción que le corresponde
 teclas.addEventListener("click", (evento) => {
     const boton = evento.target.closest("button");
     if (!boton) return;
@@ -138,6 +146,7 @@ teclas.addEventListener("click", (evento) => {
     else agregarCaracter(boton.dataset.valor);
 });
 
+// permite borrar todas las operaciones guardadas
 botonBorrarHistorial.addEventListener("click", () => {
     historial = [];
     const seGuardo = guardarHistorial();
@@ -145,4 +154,5 @@ botonBorrarHistorial.addEventListener("click", () => {
     estado.textContent = seGuardo ? "Historial borrado." : "No se pudo borrar el historial guardado.";
 });
 
+// muestra el historial al abrir la página
 mostrarHistorial();
